@@ -265,7 +265,7 @@
     <div class="controls">
       <div class="filters">
         <select id="provaFilter">
-          <option value="ALL">Todas as Provas (139 questões)</option>
+          <option value="ALL">Todas as Provas</option>
           <option value="P1">Prova 1 — 1º TVC (30/09/2025)</option>
           <option value="P2">Prova 2 — UPA 24h (27/11/2023)</option>
           <option value="P3">Prova 3 — Teórica 1 (2024)</option>
@@ -277,7 +277,7 @@
         <input type="text" id="searchInput" placeholder="Buscar tema, droga, ECG..." />
         <button class="btn-reset" onclick="resetQuiz()">Limpar Respostas</button>
       </div>
-      <div class="scoreboard" id="scoreboard">Respondidas: 0 / 139 | Acertos: 0 (0%)</div>
+      <div class="scoreboard" id="scoreboard">Respondidas: 0 / 0 | Acertos: 0 (0%)</div>
     </div>
   </div>
 </header>
@@ -285,7 +285,6 @@
 <main id="quizContainer"></main>
 
 <script>
-// Função auxiliar para tentar extensões alternativas caso Qx esteja em .png, .jpg ou minúsculo
 function handleImgError(img, baseName) {
   const step = parseInt(img.dataset.step || "0", 10);
   const candidates = [
@@ -307,7 +306,6 @@ function handleImgError(img, baseName) {
 }
 
 const DATA = [
-  // ================= PROVA 1 =================
   {
     provaId: "P1",
     provaTitle: "PROVA 1: Teste de Verificação de Conhecimentos - 1º TVC (30/09/2025)",
@@ -365,4 +363,38 @@ const DATA = [
     caseTitle: "Caso 2",
     caseText: "Eustácio Luis, 62 anos, dá entrada na UPA por meios próprios, com relato de dor torácica de início há 01 hora, com irradiação para braço direito e mandíbula, associada a sudorese profusa e náuseas. Relata piora quando precisou andar até o carro que o trouxe na Unidade. Informa que quadro é frequente, porém normalmente melhora após cerca de 10 minutos no repouso, o que não aconteceu dessa vez.\nAo exame: Hidratado, hipocorado, anictérico, acianótico, afebril. AR: MV+, ARA. FR: 18, SpO2: 96% AA. ACV: RCR2T, BNF, ISDS. FC = FP = 88. PA: 178x87. TEC = 1 segundo. Sem turgência jugular ou refluxo hepatojugular. ABD: Globoso, livre, sem sinais de peritonite. MMII: Pulsos presentes, simétricos, sem edema, panturrilhas livres. Neuro: ECG-P: 15/15.\nEle entra no fluxograma de dor torácica da UPA, e vem o seguinte eletrocardiograma: IMAGEM D",
     num: "P1 - Q4",
-    img
+    img: "Q4.jpg",
+    imgBase: "Q4",
+    q: "Questão 4: Qual o diagnóstico mais provável?",
+    opts: [
+      "a) Emergência hipertensiva",
+      "b) IAM sem supra de ST",
+      "c) IAM com supra de ST",
+      "d) Tromboembolismo pulmonar"
+    ],
+    ans: 1,
+    exp: "Quadro clínico típico de síndrome coronariana aguda (dor anginosa típica > 20 min em repouso, com sintomas autonômicos) associado a ECG de 12 derivações sem supradesnivelamento persistente do segmento ST caracteriza Síndrome Coronariana Aguda sem supra de ST (IAMSSST / angina instável)."
+  },
+  {
+    provaId: "P1",
+    num: "P1 - Q5",
+    q: "Questão 5: Qual exame você solicitaria em seguida para o paciente?",
+    opts: [
+      "a) Dímero D",
+      "b) Troponina à admissão e cerca de 6 horas após primeira coleta",
+      "c) Derivações complementares do ECG",
+      "d) Radiografia de tórax"
+    ],
+    ans: 2,
+    exp: "Diante de dor torácica sugestiva de SCA sem supra de ST nas 12 derivações convencionais, deve-se realizar derivações complementares (V7, V8, V9 para parede posterior e V3R, V4R para ventrículo direito) para descartar infarto com supra oculto antes de excluir terapia de reperfusão imediata."
+  },
+  {
+    provaId: "P1",
+    num: "P1 - Q6",
+    q: "Questão 6: Considerando a principal hipótese diagnóstica, qual exame não faz parte do manejo desse paciente nesse momento?",
+    opts: [
+      "a) Troponina",
+      "b) Creatinina",
+      "c) Hemograma",
+      "d) Ureia"
+    ],

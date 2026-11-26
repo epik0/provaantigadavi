@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Provas Transcritas — Urgência e Emergência (UIT)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0f4c81;
+      --primary-light: #e0f2fe;
+      --border: #cbd5e1;
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+      --wrong-text: #7f1d1d;
+      --case-bg: #f8fafc;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f4c81, #1e3a8a);
+      color: #fff;
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin: 0 0 4px 0;
+      font-size: 1.25rem;
+    }
+
+    header p {
+      margin: 0 0 12px 0;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    select, input[type="text"], button.btn-reset {
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.3);
+      font-size: 0.85rem;
+    }
+
+    select, input[type="text"] {
+      background: #fff;
+      color: var(--text);
+    }
+
+    button.btn-reset {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button.btn-reset:hover { background: rgba(255,255,255,0.25); }
+
+    .scoreboard {
+      background: rgba(255,255,255,0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 20px auto 60px auto;
+      padding: 0 16px;
+    }
+
+    .prova-banner {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 28px 0 14px 0;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .case-box {
+      background: var(--case-bg);
+      border-left: 4px solid var(--primary);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 16px 0 12px 0;
+      font-size: 0.92rem;
+      white-space: pre-line;
+    }
+
+    .case-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .q-text {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+
+    .q-img-wrap {
+      margin: 12px 0 14px 0;
+      text-align: center;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+    }
+
+    .q-img-wrap img {
+      max-width: 100%;
+      max-height: 440px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .q-img-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+
+    .opt-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: #f0fdf4;
+      border-left: 4px solid var(--correct-border);
+      color: #14532d;
+    }
+
+    .feedback.err {
+      background: #fef2f2;
+      border-left: 4px solid var(--wrong-border);
+      color: #7f1d1d;
+    }
+
+    .feedback strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>Provas Transcritas — Urgência e Emergência (UIT)</h1>
+    <p>Estágio de Urgência e Emergência • Preceptor: Davi da Costa Laurindo • Gabarito e comentário imediatos</p>
+    <div class="controls">
+      <div class="filters">
+        <select id="provaFilter">
+          <option value="ALL">Todas as Provas (139 questões)</option>
+          <option value="P1">Prova 1 — 1º TVC (30/09/2025)</option>
+          <option value="P2">Prova 2 — UPA 24h (27/11/2023)</option>
+          <option value="P3">Prova 3 — Teórica 1 (2024)</option>
+          <option value="P4">Prova 4 — 2º TVC (14/05/2026)</option>
+          <option value="P5">Prova 5 — Teórico-Prática V/F (2º sem/2025)</option>
+          <option value="P6">Prova 6 — 3º TVC (20/2026)</option>
+          <option value="P7">Prova 7 — 1º TVC (09/04/2026)</option>
+        </select>
+        <input type="text" id="searchInput" placeholder="Buscar tema, droga, ECG..." />
+        <button class="btn-reset" onclick="resetQuiz()">Limpar Respostas</button>
+      </div>
+      <div class="scoreboard" id="scoreboard">Respondidas: 0 / 139 | Acertos: 0 (0%)</div>
+    </div>
+  </div>
+</header>
+
+<main id="quizContainer"></main>
+
+<script>
+// Função auxiliar para tentar extensões alternativas caso Qx esteja em .png, .jpg ou minúsculo
+function handleImgError(img, baseName) {
+  const step = parseInt(img.dataset.step || "0", 10);
+  const candidates = [
+    baseName + ".png",
+    baseName + ".jpg",
+    baseName + ".jpeg",
+    baseName.toLowerCase() + ".png",
+    baseName.toLowerCase() + ".jpg",
+    baseName.toLowerCase() + ".jpeg"
+  ];
+  if (step < candidates.length) {
+    img.dataset.step = step + 1;
+    img.src = candidates[step];
+  } else {
+    img.style.display = "none";
+    const cap = img.nextElementSibling;
+    if (cap) cap.textContent = "Imagem " + baseName + " não encontrada na pasta (salve como " + baseName + ".png ou " + baseName + ".jpg na mesma pasta do index.html).";
+  }
+}
+
+const DATA = [
+  // ================= PROVA 1 =================
+  {
+    provaId: "P1",
+    provaTitle: "PROVA 1: Teste de Verificação de Conhecimentos - 1º TVC (30/09/2025)",
+    caseTitle: "Caso 1 — Parte 1",
+    caseText: "Paciente feminina, 72 anos, trazida à UPA por populares, encontrada desacordada na rua. Dá entrada direto na sala vermelha, em Glasgow 11 (AO: 3, RV: 3, RM: 5). Rapidamente a equipe de enfermagem punciona acessos e coloca oxímetro e conecta paciente à monitorização contínua. Os seguintes dados são observados à monitorização contínua: IMAGEM A (FC: 42 bpm, PA: 72/41 mmHg).",
+    num: "P1 - Q1",
+    img: "Q1.png",
+    imgBase: "Q1",
+    q: "Questão 1: Qual a sua próxima conduta?",
+    opts: [
+      "a) Iniciar oxigenoterapia",
+      "b) Fazer atropina na dose de 1 mg, em bólus",
+      "c) Iniciar noradrenalina em bomba de infusão contínua (BIC)",
+      "d) Fazer eletrocardiograma"
+    ],
+    ans: 0,
+    exp: "Na abordagem inicial sistematizada (ABCDE) da bradicardia, antes da terapia farmacológica específica e diante de dessaturação/hipoxemia na monitorização inicial (IMAGEM A mostra SpO2 baixa), a conduta imediata prioritária é garantir via aérea pérvia e iniciar oxigenoterapia suplementar."
+  },
+  {
+    provaId: "P1",
+    caseTitle: "Caso 1 — Parte 2",
+    caseText: "Concomitantemente à conduta anterior, você faz o exame físico da paciente, encontrando os seguintes dados:\nAo exame: Desidratada no limiar, hipocorada +/4+, anictérica, cianose de extremidades, afebril.\nAR: Crepitações em base direita.\nACV: Bulhas normofonéticas, TEC = 5 segundos. Presença de refluxo hepatojugular e turgência jugular patológica.\nABD: Globoso, livre, sem sinais de peritonite.\nMMII: Pulsos presentes, simétricos, edema 2+/4+, panturrilhas livres.\nNeuro: AO: 3, RV: 4, RM: 5. Pupilas isofotorreagentes.",
+    num: "P1 - Q2",
+    img: "Q2.png",
+    imgBase: "Q2",
+    q: "Questão 2: Qual seria a próxima conduta, frente a IMAGEM B na monitorização contínua (FC: 44 bpm, PA: 63/41 mmHg, SpO2: 96%)?",
+    opts: [
+      "a) Aporte volêmico",
+      "b) Atropina",
+      "c) Noradrenalina",
+      "d) Dobutamina"
+    ],
+    ans: 1,
+    exp: "Após correção da oxigenação (SpO2 96%), a paciente mantém bradicardia sintomática com sinais claros de instabilidade hemodinâmica (hipotensão PA 63/41 mmHg, rebaixamento do nível de consciência, má perfusão periférica). Segundo o algoritmo de Bradicardia do ACLS, a droga de 1ª escolha é a Atropina 1 mg EV em bólus."
+  },
+  {
+    provaId: "P1",
+    caseTitle: "Caso 1 — Parte 3",
+    caseText: "A equipe de enfermagem encontra documentos da paciente em sua bolsa. Sua ficha é aberta, e família é contactada. Foi descoberta consulta há 02 dias na UPA, com relato de alta hospitalar há 15 dias devido descompensação de insuficiência cardíaca. Procurou a UPA devido quadro de dispneia progressiva aos pequenos esforços, sendo liberada com aumento de furosemida. Nega tosse, coriza ou febre.\nRealizadas as condutas anteriores, a paciente apresenta melhora significativa do quadro clínico, porém ainda com sinais congestivos.",
+    num: "P1 - Q3",
+    img: "Q3.png",
+    imgBase: "Q3",
+    q: "Questão 3: Considere a IMAGEM C (FC: 72 bpm, PA: 132/73 mmHg, SpO2: 97%) para a próxima conduta a ser realizada:",
+    opts: [
+      "a) Dobutamina",
+      "b) Tridil",
+      "c) Noradrenalina",
+      "d) Nipride"
+    ],
+    ans: 1,
+    exp: "Com a frequência cardíaca e a pressão arterial restauradas (PA 132/73 mmHg) e persistência de sinais congestivos na IC descompensada (perfil B — quente e úmido), está indicado venodilatador como a nitroglicerina (Tridil) para redução da pré-carga e alívio da congestão pulmonar."
+  },
+  {
+    provaId: "P1",
+    caseTitle: "Caso 2",
+    caseText: "Eustácio Luis, 62 anos, dá entrada na UPA por meios próprios, com relato de dor torácica de início há 01 hora, com irradiação para braço direito e mandíbula, associada a sudorese profusa e náuseas. Relata piora quando precisou andar até o carro que o trouxe na Unidade. Informa que quadro é frequente, porém normalmente melhora após cerca de 10 minutos no repouso, o que não aconteceu dessa vez.\nAo exame: Hidratado, hipocorado, anictérico, acianótico, afebril. AR: MV+, ARA. FR: 18, SpO2: 96% AA. ACV: RCR2T, BNF, ISDS. FC = FP = 88. PA: 178x87. TEC = 1 segundo. Sem turgência jugular ou refluxo hepatojugular. ABD: Globoso, livre, sem sinais de peritonite. MMII: Pulsos presentes, simétricos, sem edema, panturrilhas livres. Neuro: ECG-P: 15/15.\nEle entra no fluxograma de dor torácica da UPA, e vem o seguinte eletrocardiograma: IMAGEM D",
+    num: "P1 - Q4",
+    img
